@@ -1,0 +1,19 @@
+pipeline {
+  agent {
+    dockerfile {
+      filename 'Dockerfile.ci'
+      label 'code-quality-ci'
+    }
+  }
+  stages {
+    stage('Code quality build for purple-ui-components') {
+      steps {
+        sh '''
+            pnpm install --frozen-lockfile
+            pnpm check-types
+            pnpm lint
+          '''
+      }
+    }
+  }
+}
